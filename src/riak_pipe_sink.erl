@@ -24,7 +24,7 @@
 %%      `#pipe_result{}', `#pipe_log{}', and `#pipe_eoi{}'.
 -module(riak_pipe_sink).
 
--compile({nowarn_deprecated_function, 
+-compile({nowarn_deprecated_function,
             [{gen_fsm, send_event, 2},
                 {gen_fsm, sync_send_event, 3}]}).
 
@@ -47,7 +47,7 @@
 
 -export_type([sink_type/0]).
 -type sink_type() :: raw
-                   | {fsm, Period::integer(), Timeout::timeout()}.
+                   | {fsm, Period::integer() | infinity, Timeout::timeout()}.
 
 %% @doc Send a result to the sink (used by worker processes).  The
 %%      result is delivered as a `#pipe_result{}' record in the sink
